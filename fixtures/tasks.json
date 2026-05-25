@@ -1,0 +1,29 @@
+[
+{
+  "model": "webapp.task",
+  "pk": 1,
+  "fields": {
+    "description": "Сделать ДЗ",
+    "status": "new",
+    "due_date": "2026-04-01"
+  }
+},
+{
+  "model": "webapp.task",
+  "pk": 2,
+  "fields": {
+    "description": "Прочитать \"Полтаву\" полностью",
+    "status": "in_progress",
+    "due_date": "2026-04-01"
+  }
+},
+{
+  "model": "webapp.task",
+  "pk": 3,
+  "fields": {
+    "description": "Поиграть с собакой",
+    "status": "in_progress",
+    "due_date": "2026-04-01"
+  }
+}
+]
