@@ -4,6 +4,7 @@
   "pk": 1,
   "fields": {
     "description": "Сделать ДЗ",
+    "details": "Подготовить подробное Эссе по теме \"Python. Django, migrations\"",
     "status": "new",
     "due_date": "2026-04-01"
   }
@@ -13,6 +14,7 @@
   "pk": 2,
   "fields": {
     "description": "Прочитать \"Полтаву\" полностью",
+    "details": null,
     "status": "in_progress",
     "due_date": "2026-04-01"
   }
@@ -22,6 +24,7 @@
   "pk": 3,
   "fields": {
     "description": "Поиграть с собакой",
+    "details": "Необходимо купить мячик, кинуть его и крикнуть \"Аппорт!\"",
     "status": "in_progress",
     "due_date": "2026-04-01"
   }
