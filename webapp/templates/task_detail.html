@@ -13,5 +13,7 @@
         <p><strong>Дата выполнения:</strong> {{ task.due_date|default:"—" }}</p>
     </div>
 </div>
+<a href="{% url 'task_edit' task.pk %}" class="btn btn-warning mt-3">Редактировать</a>
+<a href="{% url 'task_delete' task.pk %}" class="btn btn-danger mt-3">Удалить</a>
 <a href="{% url 'task_list' %}" class="btn btn-secondary mt-3">← Назад</a>
 {% endblock %}

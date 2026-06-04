@@ -3,29 +3,10 @@
 {% block title %}Добавить задачу{% endblock %}
 
 {% block content %}
-<h1 class="mb-4">➕ Добавить задачу</h1>
+<h1 class="mb-4">Добавить задачу</h1>
 <form method="post" style="max-width: 500px;">
     {% csrf_token %}
-    <div class="mb-3">
-        <label class="form-label">Описание *</label>
-        <textarea name="description" class="form-control" rows="3" required></textarea>
-    </div>
-    <div class="mb-3">
-        <label class="form-label">Подробное описание</label>
-        <textarea name="details" class="form-control" rows="4"></textarea>
-    </div>
-    <div class="mb-3">
-        <label class="form-label">Статус *</label>
-        <select name="status" class="form-select">
-            {% for value, label in status_choices %}
-            <option value="{{ value }}">{{ label }}</option>
-            {% endfor %}
-        </select>
-    </div>
-    <div class="mb-3">
-        <label class="form-label">Дата выполнения (YYYY-MM-DD)</label>
-        <input type="text" name="due_date" class="form-control" placeholder="2025-12-19">
-    </div>
+    {% include 'form_fields.html' %}
     <button type="submit" class="btn btn-success">Сохранить</button>
     <a href="{% url 'task_list' %}" class="btn btn-secondary ms-2">Отмена</a>
 </form>

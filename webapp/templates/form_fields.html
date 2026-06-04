@@ -1,0 +1,22 @@
+<div class="mb-3">
+    <label class="form-label">{{ form.description.label }}</label>
+    {{ form.description }}
+    {% if form.description.errors %}
+    <div class="text-danger">{{ form.description.errors }}</div>
+    {% endif %}
+</div>
+<div class="mb-3">
+    <label class="form-label">{{ form.details.label }}</label>
+    {{ form.details }}
+</div>
+<div class="mb-3">
+    <label class="form-label">{{ form.status.label }}</label>
+    {{ form.status }}
+</div>
+<div class="mb-3">
+    <label class="form-label">{{ form.due_date.label }}</label>
+    {{ form.due_date }}
+    {% if form.due_date.errors %}
+    <div class="text-danger">{{ form.due_date.errors }}</div>
+    {% endif %}
+</div>

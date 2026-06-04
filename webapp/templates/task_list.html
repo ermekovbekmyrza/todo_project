@@ -4,31 +4,49 @@
 
 {% block content %}
 <h1 class="mb-4">Список задач</h1>
-<table class="table table-bordered table-hover">
-    <thead class="table-dark">
-        <tr>
-            <th>Описание</th>
-            <th>Статус</th>
-            <th>Дата выполнения</th>
-            <th>Действие</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for task in tasks %}
-        <tr>
-            <td>{{ task.description }}</td>
-            <td>{{ task.get_status_display }}</td>
-            <td>{{ task.due_date|default:"—" }}</td>
-            <td>
-                <a href="{% url 'task_detail' task.pk %}" class="btn btn-info btn-sm">Подробнее</a>
-                <a href="{% url 'task_delete' task.pk %}" class="btn btn-danger btn-sm">Удалить</a>
-            </td>
-        </tr>
-        {% empty %}
-        <tr>
-            <td colspan="4" class="text-center">Задач нет</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+<form method="post" action="{% url 'task_mass_delete' %}">
+    {% csrf_token %}
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th><input type="checkbox" id="select_all"></th>
+                <th>Описание</th>
+                <th>Статус</th>
+                <th>Дата</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+            <tr>
+                <td>
+                    <input type="checkbox" name="task_ids" value="{{ task.pk }}">
+                </td>
+                <td>{{ task.description }}</td>
+                <td>{{ task.get_status_display }}</td>
+                <td>{{ task.due_date|default:"—" }}</td>
+                <td>
+                    <a href="{% url 'task_detail' task.pk %}" class="btn btn-info btn-sm">Подробнее</a>
+                    <a href="{% url 'task_edit' task.pk %}" class="btn btn-warning btn-sm">Редактировать</a>
+                    <a href="{% url 'task_delete' task.pk %}" class="btn btn-danger btn-sm">Удалить</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="text-center">Задач нет</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <button type="submit" class="btn btn-danger">Удалить выбранные</button>
+</form>
+<a href="{% url 'task_add' %}" class="btn btn-primary mt-3">+ Добавить задачу</a>
+
+<script>
+    document.getElementById('select_all').addEventListener('change', function () {
+        document.querySelectorAll('input[name="task_ids"]').forEach(cb => {
+            cb.checked = this.checked;
+        });
+    });
+</script>
 {% endblock %}
