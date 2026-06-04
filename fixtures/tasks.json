@@ -1,30 +1,30 @@
 [
 {
   "model": "webapp.task",
-  "pk": 1,
+  "pk": 7,
   "fields": {
     "description": "Сделать ДЗ",
-    "details": "Подготовить подробное Эссе по теме \"Python. Django, migrations\"",
+    "details": null,
     "status": "new",
     "due_date": "2026-04-01"
   }
 },
 {
   "model": "webapp.task",
-  "pk": 2,
+  "pk": 8,
   "fields": {
     "description": "Прочитать \"Полтаву\" полностью",
-    "details": null,
+    "details": "возьми книгу и читай",
     "status": "in_progress",
     "due_date": "2026-04-01"
   }
 },
 {
   "model": "webapp.task",
-  "pk": 3,
+  "pk": 9,
   "fields": {
     "description": "Поиграть с собакой",
-    "details": "Необходимо купить мячик, кинуть его и крикнуть \"Аппорт!\"",
+    "details": "Поиграть с собакой",
     "status": "in_progress",
     "due_date": "2026-04-01"
   }
